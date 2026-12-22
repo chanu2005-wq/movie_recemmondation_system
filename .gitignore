@@ -1,0 +1,25 @@
+# Environment variables (secrets)
+.env
+
+# Pickle / model artifacts (large binary files)
+*.pkl
+*.pickle
+
+# SQLite database (user data — may be lost on free hosting)
+movie_recommender.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Streamlit
+.streamlit/
+
+# OS
+.DS_Store
+.ipynb_checkpoints/
