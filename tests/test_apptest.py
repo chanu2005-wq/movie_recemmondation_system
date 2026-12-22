@@ -36,7 +36,10 @@ class TestAppFlows(unittest.TestCase):
 
     def _get_app(self):
         """Create an AppTest instance for app.py."""
-        return AppTest.from_file("app.py", default_timeout=10)
+        app_path = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "app.py"
+        )
+        return AppTest.from_file(app_path, default_timeout=10)
 
     def _session_get(self, at, key, default=None):
         """Safely read a session state value."""

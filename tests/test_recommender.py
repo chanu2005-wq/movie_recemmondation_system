@@ -279,7 +279,8 @@ class TestRatedMoviesExcluded(unittest.TestCase):
             )
 
     def setUp(self):
-        """Create a test user and clean up any previous test data."""
+        """Create a test user."""
+        database.init_db(database.DB_PATH)
         # Use a unique username to avoid conflicts
         auth.signup("test_rated_user", "password123", database.DB_PATH)
         self.user = database.get_user_by_username("test_rated_user", database.DB_PATH)
@@ -332,10 +333,9 @@ class TestLowRatingsLowerSimilar(unittest.TestCase):
 
     def setUp(self):
         """Create a test user."""
+        database.init_db(database.DB_PATH)
         auth.signup("test_low_rating_user", "password123", database.DB_PATH)
-        self.user = database.get_user_by_username(
-            "test_low_rating_user", database.DB_PATH
-        )
+        self.user = database.get_user_by_username("test_low_rating_user", database.DB_PATH)
 
     def tearDown(self):
         """Clean up test user's data from the database."""
